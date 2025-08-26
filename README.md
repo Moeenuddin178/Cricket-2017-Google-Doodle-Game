@@ -4,9 +4,7 @@ An offline playable version of the famous Cricket Google Doodle from 2017, celeb
 
 ## 🎮 Play Online
 
-**[Click here to play the game!](https://YOUR_USERNAME.github.io/YOUR_REPOSITORY_NAME)**
-
-*(Replace with your actual GitHub Pages URL after deployment)*
+**[Click here to play the game!](https://moeenuddin178.github.io/Cricket-2017-Google-Doodle-Game)**
 
 ## 📱 Features
 
@@ -29,8 +27,8 @@ To run this game locally:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
-   cd YOUR_REPOSITORY_NAME
+   git clone https://github.com/Moeenuddin178/Cricket-2017-Google-Doodle-Game.git
+   cd Cricket-2017-Google-Doodle-Game
    ```
 
 2. Start a local server:
@@ -99,7 +97,7 @@ This repository is set up for easy GitHub Pages deployment:
    - Click "Save"
 
 2. **Access your game**:
-   - URL: `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY_NAME`
+   - URL: `https://moeenuddin178.github.io/Cricket-2017-Google-Doodle-Game`
    - Usually takes 1-10 minutes to deploy
 
 3. **Share and enjoy**! 🎉
