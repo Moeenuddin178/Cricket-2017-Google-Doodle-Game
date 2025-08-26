@@ -1,0 +1,487 @@
+<!doctype html>
+<html id="sadoodle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>Cricket Game - Google Doodle 2017</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    html {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      text-align: center;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      position: fixed;
+      top: 0;
+      left: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .game-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+      padding: 8px 15px;
+      color: white;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.5s ease-out;
+      opacity: 1;
+    }
+    
+    .game-header.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .game-title {
+      font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+      margin-bottom: 2px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+      font-weight: bold;
+    }
+    
+    .game-subtitle {
+      font-size: clamp(0.6rem, 1.8vw, 0.8rem);
+      opacity: 0.8;
+    }
+    
+    #hplogo {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      height: 100vh !important;
+      width: 100vw !important;
+      overflow: hidden !important;
+      outline: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      display: block;
+      visibility: visible;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      background: #000;
+    }
+    
+    #hplogo canvas {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      background: url('cta.svg') no-repeat;
+      background-size: cover;
+      background-position: center;
+      height: 100% !important;
+      width: 100% !important;
+      outline: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+    }
+    
+    /* Mobile Portrait: 320px - 480px */
+    @media screen and (max-width: 480px) {
+      .game-header {
+        padding: 8px 10px;
+      }
+      
+      .game-title {
+        font-size: clamp(0.9rem, 4vw, 1.1rem);
+        margin-bottom: 3px;
+      }
+      
+      .game-subtitle {
+        font-size: clamp(0.6rem, 3vw, 0.8rem);
+      }
+      
+      #hplogo canvas {
+        min-width: 320px;
+        min-height: 240px;
+      }
+    }
+    
+    /* Large Mobile/Small Tablet: 481px - 768px */
+    @media screen and (min-width: 481px) and (max-width: 768px) {
+      .game-header {
+        padding: 10px 15px;
+      }
+      
+      .game-title {
+        font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+      }
+      
+      .game-subtitle {
+        font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+      }
+    }
+    
+    /* Tablets: 769px - 1024px */
+    @media screen and (min-width: 769px) and (max-width: 1024px) {
+      .game-header {
+        padding: 12px 18px;
+      }
+      
+      .game-title {
+        font-size: clamp(1.2rem, 3vw, 1.4rem);
+      }
+      
+      .game-subtitle {
+        font-size: clamp(0.8rem, 2vw, 0.9rem);
+      }
+    }
+    
+    /* Desktop: >1024px */
+    @media screen and (min-width: 1025px) {
+      body {
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: #000;
+      }
+      
+      .game-header {
+        padding: 15px 25px;
+      }
+      
+      .game-title {
+        font-size: 1.5rem;
+      }
+      
+      .game-subtitle {
+        font-size: 0.9rem;
+      }
+      
+      #hplogo {
+        max-width: 100vw;
+        max-height: 100vh;
+      }
+    }
+    
+    /* Landscape Mobile: height < 500px */
+    @media screen and (max-height: 500px) and (orientation: landscape) {
+      .game-header {
+        padding: 5px 15px;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+      }
+      
+      .game-title {
+        font-size: clamp(0.8rem, 3vh, 1rem);
+        margin-bottom: 2px;
+      }
+      
+      .game-subtitle {
+        font-size: clamp(0.6rem, 2vh, 0.75rem);
+      }
+    }
+    
+    /* iPhone X/XS/11 Pro notch handling */
+    @media screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) {
+      body {
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+    }
+    
+    /* iPhone X/XS Max/11 Pro Max notch handling */
+    @media screen and (device-width: 414px) and (device-height: 896px) {
+      body {
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+    }
+    
+    /* Touch device optimizations */
+    @media (hover: none) and (pointer: coarse) {
+      #hplogo canvas {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        touch-action: manipulation;
+      }
+      
+      body {
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        user-select: none;
+      }
+    }
+    
+    /* High DPI displays */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      #hplogo canvas {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+      }
+    }
+    
+    /* Loading state */
+    .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: clamp(0.9rem, 3vw, 1.2rem);
+      opacity: 0.7;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-header">
+    <h1 class="game-title">🏏 Cricket Game</h1>
+    <p class="game-subtitle">ICC Champions Trophy 2017 - Google Doodle</p>
+  </div>
+  
+  <!-- Game Container -->
+  <div id="hplogo" title="Cricket Game - ICC Champions Trophy 2017">
+    <canvas tabindex="0"></canvas>
+  </div>
+
+  <script>
+    // Google Doodle setup
+    window.google = {};
+    window.google.doodle = {};
+    window.google.doodle.l10n = {
+      "en": {
+        "ALL": {
+          "{{LOGO_ALT_TEXT_HTML}}": "ICC Champions Trophy 2017 begins!",
+          "{{LOGO_ALT_TEXT_JS}}": "ICC Champions Trophy 2017 begins!",
+          "{{LOGO_ALT_TEXT}}": "ICC Champions Trophy 2017 begins!"
+        }
+      }
+    };
+    
+    // Comprehensive responsive canvas setup
+    function setupResponsiveCanvas() {
+      const canvas = document.querySelector('canvas');
+      const container = document.getElementById('hplogo');
+      
+      if (!canvas || !container) return;
+      
+      // Aggressive positioning enforcement to prevent visual glitches
+      function enforcePositioning() {
+        // Force container positioning
+        container.style.setProperty('position', 'fixed', 'important');
+        container.style.setProperty('top', '0', 'important');
+        container.style.setProperty('left', '0', 'important');
+        container.style.setProperty('width', '100vw', 'important');
+        container.style.setProperty('height', '100vh', 'important');
+        container.style.setProperty('overflow', 'hidden', 'important');
+        container.style.setProperty('margin', '0', 'important');
+        container.style.setProperty('padding', '0', 'important');
+        container.style.setProperty('border', 'none', 'important');
+        
+        // Force canvas positioning
+        canvas.style.setProperty('position', 'absolute', 'important');
+        canvas.style.setProperty('top', '0', 'important');
+        canvas.style.setProperty('left', '0', 'important');
+        canvas.style.setProperty('width', '100%', 'important');
+        canvas.style.setProperty('height', '100%', 'important');
+        canvas.style.setProperty('display', 'block', 'important');
+        canvas.style.setProperty('margin', '0', 'important');
+        canvas.style.setProperty('padding', '0', 'important');
+        canvas.style.setProperty('border', 'none', 'important');
+      }
+      
+      function resizeCanvas() {
+        // Get actual viewport dimensions
+        const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+        const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+        
+        // Enforce positioning first
+        enforcePositioning();
+        
+        // Get device pixel ratio for crisp rendering
+        const dpr = window.devicePixelRatio || 1;
+        
+        // Set actual canvas resolution (accounting for DPR)
+        canvas.width = Math.floor(vw * dpr);
+        canvas.height = Math.floor(vh * dpr);
+        
+        // Scale the context to match device pixel ratio
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.scale(dpr, dpr);
+        }
+        
+        console.log(`Canvas full viewport: ${canvas.width}x${canvas.height} (viewport: ${vw}x${vh}, dpr: ${dpr})`);
+      }
+      
+      // Initial positioning enforcement and resize
+      enforcePositioning();
+      resizeCanvas();
+      
+      // 60fps monitoring for first 5 seconds to prevent visual glitches
+      let monitorCount = 0;
+      const maxMonitorFrames = 300; // 5 seconds at 60fps
+      function monitorPositioning() {
+        if (monitorCount < maxMonitorFrames) {
+          enforcePositioning();
+          monitorCount++;
+          requestAnimationFrame(monitorPositioning);
+        }
+      }
+      requestAnimationFrame(monitorPositioning);
+      
+      // DOM mutation observer for 10 seconds
+      const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.target === canvas || mutation.target === container) {
+            enforcePositioning();
+          }
+        });
+      });
+      
+      observer.observe(container, {
+        attributes: true,
+        attributeFilter: ['style'],
+        subtree: true
+      });
+      
+      // Stop observing after 10 seconds
+      setTimeout(() => {
+        observer.disconnect();
+      }, 10000);
+      
+      // Debounced resize handler
+      let resizeTimeout;
+      function handleResize() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          enforcePositioning();
+          resizeCanvas();
+        }, 100);
+      }
+      
+      // Listen for resize events
+      window.addEventListener('resize', handleResize);
+      window.addEventListener('orientationchange', function() {
+        setTimeout(() => {
+          enforcePositioning();
+          handleResize();
+        }, 300);
+      });
+      
+      // For mobile browsers, handle viewport changes
+      if ('visualViewport' in window) {
+        window.visualViewport.addEventListener('resize', handleResize);
+      }
+    }
+    
+    // Enhanced mobile optimizations
+    function setupMobileOptimizations() {
+      // Prevent zoom on double tap
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', function (event) {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          event.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+      
+      // Prevent scroll bouncing on iOS
+      document.addEventListener('touchmove', function(e) {
+        e.preventDefault();
+      }, { passive: false });
+      
+      // Lock orientation on mobile if possible
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('natural').catch(() => {});
+      }
+      
+      // Disable context menu on long press
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+      });
+    }
+    
+    // Game initialization with loading state
+    function initializeGame() {
+      // Add loading indicator
+      const loading = document.createElement('div');
+      loading.className = 'loading';
+      loading.textContent = '🏏 Loading Cricket Game...';
+      document.body.appendChild(loading);
+      
+      // Setup responsive canvas
+      setupResponsiveCanvas();
+      
+      // Setup mobile optimizations
+      setupMobileOptimizations();
+      
+      // Load the cricket game
+      if (!window.google.doodle.loaded) {
+        const script = document.createElement("script");
+        script.src = "cricket17.js";
+        script.async = true;
+        
+        script.onload = function() {
+          // Remove loading indicator
+          setTimeout(() => {
+            if (loading.parentNode) {
+              loading.parentNode.removeChild(loading);
+            }
+            
+            // Hide game header after 3 seconds to maximize game area
+            setTimeout(() => {
+              const header = document.querySelector('.game-header');
+              if (header) {
+                header.classList.add('hidden');
+              }
+            }, 3000);
+          }, 1000);
+        };
+        
+        script.onerror = function() {
+          loading.textContent = '❌ Failed to load game. Please refresh.';
+          loading.style.color = '#ff6b6b';
+        };
+        
+        document.body.appendChild(script);
+      }
+    }
+    
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeGame);
+    } else {
+      initializeGame();
+    }
+  </script>
+</body>
+</html>
